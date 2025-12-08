@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manjunath Muthineni | Data & Analytics Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Manjunath Muthineni – Data Analytics for Business student, aspiring Data Analyst & QA, showcasing analytics and BI projects." />
+
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-elevated: #020617;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --accent-strong: rgba(79, 70, 229, 0.3);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --card-border: #1f2937;
+      --chip-bg: #020617;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --radius-xl: 18px;
+      --radius-full: 999px;
+      --transition-fast: 160ms ease-out;
+      --transition-med: 220ms ease-out;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      padding: 24px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* Shell */
+    .page {
+      background: linear-gradient(145deg, rgba(15,23,42,0.97), rgba(3,7,18,0.99));
+      border-radius: 24px;
+      border: 1px solid rgba(148,163,184,0.15);
+      box-shadow: var(--shadow-soft);
+      padding: 24px;
+      backdrop-filter: blur(18px);
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 30px 32px 40px;
+        margin-top: 16px;
+      }
+    }
+
+    /* Top nav / hero */
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .logo-text {
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      font-size: 0.8rem;
+      padding: 7px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148,163,184,0.3);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .nav-link:hover {
+      background: rgba(15,23,42,0.96);
+      color: var(--text);
+      border-color: rgba(79,70,229,0.7);
+      transform: translateY(-1px);
+    }
+
+    .nav-link.primary {
+      background: var(--accent);
+      color: var(--text);
+      border-color: transparent;
+      font-weight: 500;
+    }
+
+    .nav-link.primary:hover {
+      background: #4338ca;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        align-items: center;
+      }
+    }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148,163,184,0.35);
+      background: rgba(15,23,42,0.95);
+      font-size: 0.75rem;
+      color: var(--muted);
+      width: fit-content;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .hero-title {
+      font-size: 2.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title span {
+      background-image: linear-gradient(to right, #a5b4fc, #38bdf8);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--chip-bg);
+      border: 1px solid rgba(55,65,81,0.9);
+      color: var(--muted);
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148,163,184,0.7);
+      background: rgba(15,23,42,0.96);
+      color: var(--text);
+      cursor: pointer;
+      transition: background var(--transition-med), transform var(--transition-med), border-color var(--transition-med);
+    }
+
+    .btn:hover {
+      background: rgba(15,23,42,1);
+      transform: translateY(-1px);
+      border-color: rgba(79,70,229,0.9);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn.primary:hover {
+      background: #4338ca;
+    }
+
+    .btn-icon {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .hero-side {
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      padding: 14px 14px 12px;
+      background: radial-gradient(circle at top, rgba(79,70,229,0.22), rgba(15,23,42,0.98) 45%, rgba(3,7,18,1) 100%);
+    }
+
+    .hero-side-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero-side-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .mini-list {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .mini-list li::before {
+      content: "•";
+      margin-right: 6px;
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 28px;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .section-text {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(75,85,99,0.9);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill.strong {
+      border-color: rgba(79,70,229,0.9);
+      background: var(--accent-soft);
+      color: #e5e7eb;
+    }
+
+    /* Grid + cards */
+    .grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    @media (min-width: 800px) {
+      .grid.cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: rgba(15,23,42,0.96);
+      padding: 12px 12px 10px;
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .card-badge {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148,163,184,0.6);
+      color: var(--muted);
+    }
+
+    .card-body {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .card-link {
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148,163,184,0.5);
+      color: #e5e7eb;
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .card-link:hover {
+      background: rgba(15,23,42,1);
+      border-color: rgba(79,70,229,0.9);
+      transform: translateY(-1px);
+    }
+
+    .tag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .tag-chip {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(55,65,81,0.9);
+      color: var(--muted);
+    }
+
+    .timeline {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .timeline span {
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 22px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      opacity: 0.85;
+    }
+
+    .footer-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #111827;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1f2937;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="page">
+      <!-- TOP NAV -->
+      <div class="top-row">
+        <div class="logo-text">Manjunath · Portfolio</div>
+        <nav class="nav-links">
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#skills">Skills</a>
+          <a class="nav-link" href="#projects">Projects</a>
+          <a class="nav-link" href="#experience">Experience</a>
+          <a class="nav-link primary" href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-main">
+          <div class="hero-eyebrow">
+            <span class="hero-dot"></span>
+            <span>Data Analytics for Business · Capstone</span>
+          </div>
+          <h1 class="hero-title">
+            Hi, I'm Manjunath.<br />
+            <span>Data & Analytics enthusiast</span> with a focus on healthcare and business insights.
+          </h1>
+          <p class="hero-subtitle">
+            I enjoy turning messy, real-world data into clear stories using 
+            <strong>Python</strong>, <strong>Power BI</strong>, and <strong>analytical thinking</strong>.
+            I'm currently studying Data Analytics for Business and building projects that combine
+            data, visualization, and decision-making.
+          </p>
+
+          <div class="hero-tags">
+            <div class="chip">
+              <span class="chip-dot"></span>
+              <span>Python · pandas · Jupyter</span>
+            </div>
+            <div class="chip">
+              <span class="chip-dot" style="background:#22c55e;"></span>
+              <span>Power BI · Dashboards</span>
+            </div>
+            <div class="chip">
+              <span class="chip-dot" style="background:#f97316;"></span>
+              <span>Healthcare & Business Analytics</span>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a class="btn primary" href="#projects">
+              <span class="btn-icon">⬇</span>
+              <span>View My Projects</span>
+            </a>
+            <a class="btn" href="mailto:muthinenimanjunath@gmail.com">
+              <span class="btn-icon">✉</span>
+              <span>Contact Me</span>
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/manjunath-muthineni/" target="_blank" rel="noopener">
+              <span class="btn-icon">in</span>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="hero-side-title">Snapshot</div>
+          <div class="hero-side-sub">Where I am right now:</div>
+          <ul class="mini-list">
+            <li>Program: Data Analytics for Business (Fall 2025)</li>
+            <li>Capstone: Hospital Provider Cost Analysis (2011–2022)</li>
+            <li>Tools: Python, pandas, Jupyter, Power BI</li>
+            <li>Goal: Entry-level roles in Data Analytics / BI / QA</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="section-label">About</div>
+        <div class="section-header-row">
+          <h2 class="section-title">About Me</h2>
+          <span class="section-sub">A bit more context about my background</span>
+        </div>
+        <p class="section-text">
+          I'm a Data Analytics for Business student with a strong interest in 
+          <strong>data analysis, BI dashboards, and quality-focused software work</strong>.
+          I like working end-to-end: collecting data, cleaning it, exploring it, defining KPIs, 
+          and finally building dashboards or reports that answer real questions.
+        </p>
+        <p class="section-text" style="margin-top:8px;">
+          My recent work includes analyzing U.S. hospital data across twelve years of CMS cost reports, 
+          where I helped build an analytics pipeline and Power BI dashboards to explore financial and 
+          operational performance across hospitals and states.
+        </p>
+        <div class="pill-row">
+          <span class="pill strong">Data Analytics for Business · Fall 2025</span>
+          <span class="pill">Hospitals & Healthcare Data</span>
+          <span class="pill">Financial & Operational KPIs</span>
+          <span class="pill">Curious · Detail-oriented · Learner</span>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <div class="section-label">Skills</div>
+        <div class="section-header-row">
+          <h2 class="section-title">Technical & Analytical Skills</h2>
+          <span class="section-sub">What I use to work with data</span>
+        </div>
+
+        <div class="grid cols-3">
+          <div class="card">
+            <div class="card-header-row">
+              <h3 class="card-title">Data & Python</h3>
+            </div>
+            <p class="card-body">
+              Python for data wrangling and analysis:
+            </p>
+            <ul class="timeline" style="margin-top:6px;">
+              <li><span>pandas</span> – cleaning, joining, aggregations</li>
+              <li><span>numpy</span> – numerical operations</li>
+              <li><span>Jupyter</span> – notebooks for EDA & reporting</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <h3 class="card-title">Visualization & BI</h3>
+            </div>
+            <p class="card-body">
+              Turning analysis into dashboards and visuals:
+            </p>
+            <ul class="timeline" style="margin-top:6px;">
+              <li><span>Power BI</span> – interactive dashboards</li>
+              <li>Charts for KPIs, trends, and comparisons</li>
+              <li>Storytelling with data for non-technical audiences</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <h3 class="card-title">Foundations</h3>
+            </div>
+            <p class="card-body">
+              Core concepts I apply across projects:
+            </p>
+            <ul class="timeline" style="margin-top:6px;">
+              <li>Descriptive statistics & EDA</li>
+              <li>Data cleaning & validation</li>
+              <li>Version control with Git & GitHub</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="section-label">Projects</div>
+        <div class="section-header-row">
+          <h2 class="section-title">Featured Projects</h2>
+          <span class="section-sub">Hands-on work that reflects how I think</span>
+        </div>
+
+        <div class="grid cols-2">
+          <!-- Project 1: Hospital Provider Cost Analysis -->
+          <article class="card">
+            <div class="card-header-row">
+              <h3 class="card-title">Hospital Provider Cost Analysis (2011–2022)</h3>
+              <span class="card-badge">Capstone · Healthcare</span>
+            </div>
+            <p class="card-body">
+              End-to-end analysis of CMS Hospital Provider Cost Reports over twelve years to evaluate
+              U.S. hospital financial performance, operational efficiency, and geographic variations.
+              Built using Python for data processing and Power BI for dashboards.
+            </p>
+            <div class="tag-chips">
+              <span class="tag-chip">Python · pandas</span>
+              <span class="tag-chip">Jupyter</span>
+              <span class="tag-chip">Power BI</span>
+              <span class="tag-chip">Financial & Operational KPIs</span>
+            </div>
+            <div class="card-footer">
+              <div class="card-links">
+                <a class="card-link" href="https://github.com/muthinenimanjunath/hospital-provider-cost-analysis" target="_blank" rel="noopener">
+                  ⬈ View Repository
+                </a>
+                <a class="card-link" href="https://github.com/muthinenimanjunath/hospital-provider-cost-analysis#readme" target="_blank" rel="noopener">
+                  📄 Project Details
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Placeholder / future project -->
+          <article class="card">
+            <div class="card-header-row">
+              <h3 class="card-title">More Analytics & BI Projects</h3>
+              <span class="card-badge">In Progress</span>
+            </div>
+            <p class="card-body">
+              I'm actively building more projects in Python and Power BI. These will include business-focused
+              analyses, exploratory data work, and dashboards showcasing KPIs and trends.
+              You can see my latest work directly on GitHub.
+            </p>
+            <div class="tag-chips">
+              <span class="tag-chip">Data cleaning</span>
+              <span class="tag-chip">Exploratory analysis</span>
+              <span class="tag-chip">Dashboard design</span>
+            </div>
+            <div class="card-footer">
+              <div class="card-links">
+                <a class="card-link" href="https://github.com/muthinenimanjunath" target="_blank" rel="noopener">
+                  ⚑ View GitHub Profile
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE / EDUCATION -->
+      <section id="experience">
+        <div class="section-label">Experience & Education</div>
+        <div class="section-header-row">
+          <h2 class="section-title">What I'm studying & working towards</h2>
+          <span class="section-sub">Formal learning + practical work</span>
+        </div>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <h3 class="card-title">Education</h3>
+            <ul class="timeline" style="margin-top:6px;">
+              <li>
+                <span>Data Analytics for Business</span><br />
+                Program focused on data analysis, KPIs, and decision-making with tools like Python and Power BI. 
+                Includes a capstone project on hospital provider cost analysis.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Current Focus</h3>
+            <ul class="timeline" style="margin-top:6px;">
+              <li>Strengthening Python and data analysis skills</li>
+              <li>Building end-to-end analytics projects with clear business questions</li>
+              <li>Improving dashboard design and storytelling with data</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="section-label">Contact</div>
+        <div class="section-header-row">
+          <h2 class="section-title">Let’s Connect</h2>
+          <span class="section-sub">Open to internship and entry-level opportunities</span>
+        </div>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <h3 class="card-title">How I can help</h3>
+            <p class="card-body">
+              I'm interested in roles where I can:
+            </p>
+            <ul class="timeline" style="margin-top:6px;">
+              <li>Work on data analysis and reporting</li>
+              <li>Build or maintain dashboards for business users</li>
+              <li>Help improve data quality and reliability</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Get in touch</h3>
+            <p class="card-body">
+              The best way to reach me is by email or LinkedIn. I'm happy to share more about my projects 
+              or discuss how I can contribute to your team.
+            </p>
+            <div class="hero-cta" style="margin-top:10px;">
+              <a class="btn primary" href="mailto:muthinenimanjunath@gmail.com">
+                <span class="btn-icon">✉</span>
+                <span>Email Me</span>
+              </a>
+              <a class="btn" href="https://www.linkedin.com/in/manjunath-muthineni/" target="_blank" rel="noopener">
+                <span class="btn-icon">in</span>
+                <span>LinkedIn</span>
+              </a>
+              <a class="btn" href="https://github.com/muthinenimanjunath" target="_blank" rel="noopener">
+                <span class="btn-icon">⚑</span>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>© <span id="year"></span> Manjunath Muthineni · Data & Analytics Portfolio</span>
+        <div class="footer-links">
+          <a class="footer-link" href="#top" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">Back to top</a>
+          <a class="footer-link" href="mailto:muthinenimanjunath@gmail.com">Email</a>
+          <a class="footer-link" href="https://www.linkedin.com/in/manjunath-muthineni/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
