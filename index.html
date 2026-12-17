@@ -1,871 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
-  <title>Manjunath Muthineni | Data & Analytics Portfolio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Portfolio of Manjunath Muthineni, Data Analytics for Business graduate seeking entry-level Data Analyst, BI and Machine Learning roles. Projects in Python, SQL, Power BI and scikit-learn." />
-
-  <style>
-    :root {
-      --bg: #020617;
-      --bg-elevated: #020617;
-      --accent: #4f46e5;
-      --accent-soft: rgba(79, 70, 229, 0.12);
-      --accent-strong: rgba(79, 70, 229, 0.3);
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --card-border: #1f2937;
-      --chip-bg: #020617;
-      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
-      --radius-xl: 18px;
-      --radius-full: 999px;
-      --transition-fast: 160ms ease-out;
-      --transition-med: 220ms ease-out;
-      --max-width: 1120px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-        "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
-      color: var(--text);
-      scroll-behavior: smooth;
-    }
-
-    body {
-      padding: 24px;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    main {
-      max-width: var(--max-width);
-      margin: 0 auto;
-    }
-
-    /* Shell */
-    .page {
-      background: linear-gradient(145deg, rgba(15,23,42,0.97), rgba(3,7,18,0.99));
-      border-radius: 24px;
-      border: 1px solid rgba(148,163,184,0.15);
-      box-shadow: var(--shadow-soft);
-      padding: 24px;
-      backdrop-filter: blur(18px);
-    }
-
-    @media (min-width: 768px) {
-      .page {
-        padding: 30px 32px 40px;
-        margin-top: 16px;
-      }
-    }
-
-    /* Top nav / hero */
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-    }
-
-    .logo-text {
-      font-size: 0.85rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: flex-end;
-    }
-
-    .nav-link {
-      font-size: 0.8rem;
-      padding: 7px 12px;
-      border-radius: var(--radius-full);
-      border: 1px solid rgba(148,163,184,0.3);
-      color: var(--muted);
-      cursor: pointer;
-      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
-    }
-
-    .nav-link:hover {
-      background: rgba(15,23,42,0.96);
-      color: var(--text);
-      border-color: rgba(79,70,229,0.7);
-      transform: translateY(-1px);
-    }
-
-    .nav-link.primary {
-      background: var(--accent);
-      color: var(--text);
-      border-color: transparent;
-      font-weight: 500;
-    }
-
-    .nav-link.primary:hover {
-      background: #4338ca;
-    }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      gap: 22px;
-      margin-bottom: 32px;
-    }
-
-    @media (min-width: 900px) {
-      .hero {
-        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-        align-items: center;
-      }
-    }
-
-    .hero-main {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 3px 10px;
-      border-radius: var(--radius-full);
-      border: 1px solid rgba(148,163,184,0.35);
-      background: rgba(15,23,42,0.95);
-      font-size: 0.75rem;
-      color: var(--muted);
-      width: fit-content;
-    }
-
-    .hero-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-    }
-
-    .hero-title {
-      font-size: 2.05rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .hero-title span {
-      background-image: linear-gradient(to right, #a5b4fc, #38bdf8);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .hero-subtitle {
-      font-size: 0.98rem;
-      color: var(--muted);
-      max-width: 520px;
-      line-height: 1.6;
-    }
-
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      background: var(--chip-bg);
-      border: 1px solid rgba(55,65,81,0.9);
-      color: var(--muted);
-    }
-
-    .chip-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      padding: 8px 14px;
-      border-radius: var(--radius-full);
-      border: 1px solid rgba(148,163,184,0.7);
-      background: rgba(15,23,42,0.96);
-      color: var(--text);
-      cursor: pointer;
-      transition: background var(--transition-med), transform var(--transition-med), border-color var(--transition-med);
-    }
-
-    .btn:hover {
-      background: rgba(15,23,42,1);
-      transform: translateY(-1px);
-      border-color: rgba(79,70,229,0.9);
-    }
-
-    .btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .btn.primary:hover {
-      background: #4338ca;
-    }
-
-    .btn-icon {
-      font-size: 1rem;
-      line-height: 1;
-    }
-
-    .hero-side {
-      border-radius: 20px;
-      border: 1px solid var(--card-border);
-      padding: 14px 14px 12px;
-      background: radial-gradient(circle at top, rgba(79,70,229,0.22), rgba(15,23,42,0.98) 45%, rgba(3,7,18,1) 100%);
-    }
-
-    .hero-side-title {
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .hero-side-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .mini-list {
-      list-style: none;
-      display: grid;
-      gap: 4px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .mini-list li::before {
-      content: "•";
-      margin-right: 6px;
-      color: var(--accent);
-    }
-
-    /* Sections */
-    section {
-      margin-bottom: 28px;
-    }
-
-    section:last-of-type {
-      margin-bottom: 0;
-    }
-
-    .section-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .section-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-    }
-
-    .section-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .section-text {
-      font-size: 0.9rem;
-      color: #e5e7eb;
-      line-height: 1.6;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .pill {
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      background: rgba(15,23,42,0.9);
-      border: 1px solid rgba(75,85,99,0.9);
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .pill.strong {
-      border-color: rgba(79,70,229,0.9);
-      background: var(--accent-soft);
-      color: #e5e7eb;
-    }
-
-    /* Grid + cards */
-    .grid {
-      display: grid;
-      gap: 12px;
-    }
-
-    @media (min-width: 800px) {
-      .grid.cols-2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .grid.cols-3 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .card {
-      border-radius: 14px;
-      border: 1px solid var(--card-border);
-      background: rgba(15,23,42,0.96);
-      padding: 12px 12px 10px;
-    }
-
-    .card-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .card-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .card-badge {
-      font-size: 0.7rem;
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-      border: 1px solid rgba(148,163,184,0.6);
-      color: var(--muted);
-    }
-
-    .card-body {
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .card-footer {
-      margin-top: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .card-link {
-      font-size: 0.78rem;
-      padding: 4px 8px;
-      border-radius: var(--radius-full);
-      border: 1px solid rgba(148,163,184,0.5);
-      color: #e5e7eb;
-      cursor: pointer;
-      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
-    }
-
-    .card-link:hover {
-      background: rgba(15,23,42,1);
-      border-color: rgba(79,70,229,0.9);
-      transform: translateY(-1px);
-    }
-
-    .tag-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 6px;
-    }
-
-    .tag-chip {
-      font-size: 0.7rem;
-      padding: 2px 7px;
-      border-radius: var(--radius-full);
-      background: rgba(15,23,42,0.9);
-      border: 1px solid rgba(55,65,81,0.9);
-      color: var(--muted);
-    }
-
-    .timeline {
-      list-style: none;
-      display: grid;
-      gap: 6px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .timeline span {
-      font-weight: 500;
-      color: #e5e7eb;
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 22px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .footer-link {
-      opacity: 0.85;
-    }
-
-    .footer-link:hover {
-      opacity: 1;
-      text-decoration: underline;
-    }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #020617;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #111827;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #1f2937;
-    }
-  </style>
+  <title>Manjunath Muthineni | Data Analyst</title>
+  <meta name="description" content="Manjunath Muthineni, data analyst in Canada and St. Clair College graduate, looking for entry-level Data Analyst, BI and Machine Learning roles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/main.js"></script>
 </head>
-<body>
-  <main>
-    <div class="page">
-      <!-- TOP NAV -->
-      <div class="top-row">
-        <div class="logo-text">Manjunath · Portfolio</div>
-        <nav class="nav-links">
-          <a class="nav-link" href="#about">About</a>
-          <a class="nav-link" href="#skills">Skills</a>
-          <a class="nav-link" href="#projects">Projects</a>
-          <a class="nav-link" href="#experience">Education</a>
-          <a class="nav-link primary" href="#contact">Contact</a>
-        </nav>
-      </div>
-
-      <!-- HERO -->
-      <section class="hero">
-        <div class="hero-main">
-          <div class="hero-eyebrow">
-            <span class="hero-dot"></span>
-            <span>Data Analyst · Machine Learning · Open to work</span>
-          </div>
-          <h1 class="hero-title">
-            Hi, I'm Manjunath.<br />
-            <span>Data analyst</span> who builds end-to-end projects, from raw data to dashboards and models.
-          </h1>
-          <p class="hero-subtitle">
-            I turn messy, real-world data into answers using <strong>Python</strong>, <strong>SQL</strong>,
-            <strong>Power BI</strong> and <strong>scikit-learn</strong>. My recent team projects cover 12 years of U.S. hospital
-            finances and sepsis-risk prediction on 94,000 ICU stays.
-          </p>
-
-          <div class="hero-tags">
-            <div class="chip">
-              <span class="chip-dot"></span>
-              <span>Python · pandas · SQL</span>
-            </div>
-            <div class="chip">
-              <span class="chip-dot" style="background:#22c55e;"></span>
-              <span>Power BI · Dashboards · KPIs</span>
-            </div>
-            <div class="chip">
-              <span class="chip-dot" style="background:#f97316;"></span>
-              <span>Machine Learning · scikit-learn</span>
-            </div>
-          </div>
-
-          <div class="hero-cta">
-            <a class="btn primary" href="#projects">
-              <span class="btn-icon">⬇</span>
-              <span>View My Projects</span>
-            </a>
-            <a class="btn" href="mailto:muthinenimanjunath@gmail.com">
-              <span class="btn-icon">✉</span>
-              <span>Contact Me</span>
-            </a>
-            <a class="btn" href="https://www.linkedin.com/in/manjunath-muthineni/" target="_blank" rel="noopener">
-              <span class="btn-icon">in</span>
-              <span>LinkedIn</span>
-            </a>
-          </div>
-        </div>
-
-        <aside class="hero-side">
-          <div class="hero-side-title">Snapshot</div>
-          <div class="hero-side-sub">Where I am right now:</div>
-          <ul class="mini-list">
-            <li>Graduated: Data Analytics for Business, St. Clair College (April 2026)</li>
-            <li>Based in: Canada</li>
-            <li>Tools: Python, SQL, Power BI, scikit-learn, Flask</li>
-            <li>Looking for: entry-level Data Analyst, BI or Machine Learning roles</li>
-          </ul>
-        </aside>
-      </section>
-
-      <!-- ABOUT -->
-      <section id="about">
-        <div class="section-label">About</div>
-        <div class="section-header-row">
-          <h2 class="section-title">About Me</h2>
-          <span class="section-sub">A bit more context about my background</span>
-        </div>
-        <p class="section-text">
-          I'm a recent Data Analytics for Business graduate who likes owning the whole workflow:
-          <strong>collecting and joining data, cleaning it, defining KPIs, building dashboards, and training
-          models</strong> that answer a real business or clinical question.
-        </p>
-        <p class="section-text" style="margin-top:8px;">
-          I led a five-person capstone team and owned the data integration: merging CMS hospital cost reports
-          with Census, BLS and USDA data into a 75,870-record dataset that the team then used for Power BI
-          dashboards, prediction and clustering models, and a Flask app. On SepsiSense, a four-person project,
-          I handled the correlation analysis, the Random Forest and Gradient Boosting models, and part of the
-          hypothesis testing.
-        </p>
-        <div class="pill-row">
-          <span class="pill strong">St. Clair College · 2026</span>
-          <span class="pill">Healthcare & Business Analytics</span>
-          <span class="pill">KPIs · Dashboards · ML</span>
-          <span class="pill">Curious · Detail-oriented</span>
-        </div>
-      </section>
-
-      <!-- SKILLS -->
-      <section id="skills">
-        <div class="section-label">Skills</div>
-        <div class="section-header-row">
-          <h2 class="section-title">Technical & Analytical Skills</h2>
-          <span class="section-sub">What I use to work with data</span>
-        </div>
-
-        <div class="grid cols-3">
-          <div class="card">
-            <div class="card-header-row">
-              <h3 class="card-title">Data & Python</h3>
-            </div>
-            <p class="card-body">
-              Getting data ready for analysis:
-            </p>
-            <ul class="timeline" style="margin-top:6px;">
-              <li><span>pandas / NumPy</span>: cleaning, joining, aggregations</li>
-              <li><span>SQL</span>: BigQuery, SQLite</li>
-              <li><span>APIs & public data</span>: CMS, Census ACS, BLS</li>
-              <li><span>Jupyter</span>: EDA and reporting</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="card-header-row">
-              <h3 class="card-title">Visualization & BI</h3>
-            </div>
-            <p class="card-body">
-              Turning analysis into decisions:
-            </p>
-            <ul class="timeline" style="margin-top:6px;">
-              <li><span>Power BI</span>: interactive dashboards</li>
-              <li><span>matplotlib / seaborn</span>: analytical charts</li>
-              <li>KPI design for financial and operational metrics</li>
-              <li>Data storytelling for non-technical audiences</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="card-header-row">
-              <h3 class="card-title">Statistics & ML</h3>
-            </div>
-            <p class="card-body">
-              Modelling and validation:
-            </p>
-            <ul class="timeline" style="margin-top:6px;">
-              <li>Hypothesis testing (t-tests, chi-square)</li>
-              <li><span>scikit-learn</span>, XGBoost, CatBoost</li>
-              <li>Classification, regression, K-Means clustering</li>
-              <li>Leakage-aware validation, threshold tuning</li>
-              <li><span>Flask</span> for serving models · Git & GitHub</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROJECTS -->
-      <section id="projects">
-        <div class="section-label">Projects</div>
-        <div class="section-header-row">
-          <h2 class="section-title">Featured Projects</h2>
-          <span class="section-sub">Hands-on work that reflects how I think</span>
-        </div>
-
-        <div class="grid cols-2">
-          <!-- Project 1: Hospital Provider Cost Analysis -->
-          <article class="card">
-            <div class="card-header-row">
-              <h3 class="card-title">U.S. Hospital Financial Performance (2011–2022)</h3>
-              <span class="card-badge">Capstone · Team lead</span>
-            </div>
-            <p class="card-body">
-              Five-person team project. <strong>My role:</strong> team lead and data integration.
-              We merged 12 years of CMS cost reports with Census, BLS wage and USDA rurality data
-              (75,870 hospital-years), built Power BI dashboards on profitability, occupancy and staffing;
-              predicted profit margin and charity-care ratio with Random Forest / ExtraTrees (test R² 0.41
-              and 0.60, grouped split to prevent leakage); segmented hospitals into six archetypes with K-Means;
-              deployed it all in a Flask app.
-            </p>
-            <div class="tag-chips">
-              <span class="tag-chip">Python · pandas</span>
-              <span class="tag-chip">Power BI</span>
-              <span class="tag-chip">scikit-learn</span>
-              <span class="tag-chip">K-Means</span>
-              <span class="tag-chip">Flask</span>
-            </div>
-            <div class="card-footer">
-              <div class="card-links">
-                <a class="card-link" href="https://github.com/muthinenimanjunath/hospital-provider-cost-analysis" target="_blank" rel="noopener">
-                  ⬈ View Repository
-                </a>
-                <a class="card-link" href="https://github.com/muthinenimanjunath/hospital-provider-cost-analysis#readme" target="_blank" rel="noopener">
-                  📄 Project Details
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2: SepsiSense -->
-          <article class="card">
-            <div class="card-header-row">
-              <h3 class="card-title">SepsiSense: ICU Sepsis Risk Prediction</h3>
-              <span class="card-badge">ML · Healthcare</span>
-            </div>
-            <p class="card-body">
-              Four-person team project. We built a 94,444-stay dataset from MIMIC-IV with SQL on BigQuery,
-              ran 10 hypothesis tests, compared 7 classifiers (best ROC-AUC 0.79) and shipped a Flask app with an
-              adjustable decision threshold. <strong>My part:</strong> correlation analysis, the Random Forest and
-              Gradient Boosting models, and hypothesis tests 4–6.
-            </p>
-            <div class="tag-chips">
-              <span class="tag-chip">SQL · BigQuery</span>
-              <span class="tag-chip">Statistics</span>
-              <span class="tag-chip">scikit-learn · CatBoost</span>
-              <span class="tag-chip">Flask</span>
-            </div>
-            <div class="card-footer">
-              <div class="card-links">
-                <a class="card-link" href="https://github.com/muthinenimanjunath/sepsis_prediction" target="_blank" rel="noopener">
-                  ⬈ View Repository
-                </a>
-                <a class="card-link" href="https://github.com/muthinenimanjunath/sepsis_prediction#readme" target="_blank" rel="noopener">
-                  📄 Project Details
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3: Online Retail -->
-          <article class="card">
-            <div class="card-header-row">
-              <h3 class="card-title">Online Retail Data Pipeline & Web App</h3>
-              <span class="card-badge">Python · SQL</span>
-            </div>
-            <p class="card-body">
-              Group project. We cleaned about 540,000 e-commerce transactions with pandas, loaded them into
-              SQLite, and built a Flask app to browse, search and add records.
-            </p>
-            <div class="tag-chips">
-              <span class="tag-chip">pandas</span>
-              <span class="tag-chip">SQLite</span>
-              <span class="tag-chip">Flask</span>
-            </div>
-            <div class="card-footer">
-              <div class="card-links">
-                <a class="card-link" href="https://github.com/muthinenimanjunath/python-group-2-project" target="_blank" rel="noopener">
-                  ⬈ View Repository
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- More on GitHub -->
-          <article class="card">
-            <div class="card-header-row">
-              <h3 class="card-title">More on GitHub</h3>
-              <span class="card-badge">Ongoing</span>
-            </div>
-            <p class="card-body">
-              I keep building analytics and ML projects. Code, notebooks and write-ups for all of them
-              are on my GitHub profile.
-            </p>
-            <div class="card-footer">
-              <div class="card-links">
-                <a class="card-link" href="https://github.com/muthinenimanjunath" target="_blank" rel="noopener">
-                  ⚑ View GitHub Profile
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- EXPERIENCE / EDUCATION -->
-      <section id="experience">
-        <div class="section-label">Education</div>
-        <div class="section-header-row">
-          <h2 class="section-title">Education & focus</h2>
-          <span class="section-sub">Formal learning + practical work</span>
-        </div>
-
-        <div class="grid cols-2">
-          <div class="card">
-            <h3 class="card-title">Education</h3>
-            <ul class="timeline" style="margin-top:6px;">
-              <li>
-                <span>Data Analytics for Business, St. Clair College</span>, graduated April 2026<br />
-                Two-part capstone on U.S. hospital financial and operational performance (EDA, Power BI, ML,
-                deployment), plus course projects including SepsiSense and the online retail data app.
-              </li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3 class="card-title">What I'm working on</h3>
-            <ul class="timeline" style="margin-top:6px;">
-              <li>Sharpening SQL for analytics</li>
-              <li>Building end-to-end projects around clear business questions</li>
-              <li>Model explainability and communicating results to non-technical teams</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACT -->
-      <section id="contact">
-        <div class="section-label">Contact</div>
-        <div class="section-header-row">
-          <h2 class="section-title">Let’s Connect</h2>
-          <span class="section-sub">Open to entry-level Data Analyst, BI and ML roles</span>
-        </div>
-
-        <div class="grid cols-2">
-          <div class="card">
-            <h3 class="card-title">How I can help</h3>
-            <p class="card-body">
-              I'm interested in roles where I can:
-            </p>
-            <ul class="timeline" style="margin-top:6px;">
-              <li>Work on data analysis and reporting</li>
-              <li>Build or maintain dashboards for business users</li>
-              <li>Build and validate predictive models</li>
-              <li>Improve data quality and reliability</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3 class="card-title">Get in touch</h3>
-            <p class="card-body">
-              The best way to reach me is by email or LinkedIn. I'm happy to share more about my projects 
-              or discuss how I can contribute to your team.
-            </p>
-            <div class="hero-cta" style="margin-top:10px;">
-              <a class="btn primary" href="mailto:muthinenimanjunath@gmail.com">
-                <span class="btn-icon">✉</span>
-                <span>Email Me</span>
-              </a>
-              <a class="btn" href="https://www.linkedin.com/in/manjunath-muthineni/" target="_blank" rel="noopener">
-                <span class="btn-icon">in</span>
-                <span>LinkedIn</span>
-              </a>
-              <a class="btn" href="https://github.com/muthinenimanjunath" target="_blank" rel="noopener">
-                <span class="btn-icon">⚑</span>
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <footer>
-        <span>© <span id="year"></span> Manjunath Muthineni · Data & Analytics Portfolio</span>
-        <div class="footer-links">
-          <a class="footer-link" href="#top" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">Back to top</a>
-          <a class="footer-link" href="mailto:muthinenimanjunath@gmail.com">Email</a>
-          <a class="footer-link" href="https://www.linkedin.com/in/manjunath-muthineni/" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </footer>
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Manjunath Muthineni</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="projects.html" data-nav="projects">Projects</a>
+        <a href="about.html" data-nav="about">About</a>
+        <a class="pill" href="mailto:muthinenimanjunath@gmail.com">Email me</a>
+      </nav>
     </div>
+  </header>
+
+  <main id="main">
+    <section class="hero on-dark">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Manjunath Muthineni</h1>
+          <p class="lede">Data analyst who turns <span class="marker sweep">messy public and clinical data</span> into dashboards and models people can use.</p>
+          <p class="status">St. Clair College graduate (2026), based in Canada and looking for my first Data Analyst, BI or Machine Learning role.</p>
+          <div class="actions">
+            <a class="btn solid" href="projects.html">See my projects</a>
+            <a class="btn" href="https://www.linkedin.com/in/manjunath-muthineni/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/muthinenimanjunath" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+        <figure class="exhibit">
+          <div class="frame">
+            <img src="images/hospital-dashboard.jpg" width="1600" height="925" alt="Power BI dashboard of U.S. hospital financial performance from 2011 to 2022." />
+          </div>
+          <figcaption class="callout"><b>75,870 hospital-years</b>12 years of CMS cost reports I merged with Census, BLS and USDA data for my capstone.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="head">
+          <h2>Featured projects</h2>
+          <p>Team projects from college. Each page shows what we built and what I did.</p>
+        </div>
+        <div class="cards">
+      <a class="card" href="projects/hospital.html" data-tags="bi ml python">
+        <div class="thumb"><img src="images/hospital-dashboard.jpg" width="1600" height="925" loading="lazy" alt="" /></div>
+        <div class="body">
+          <h3>U.S. Hospital Financial Performance</h3>
+          <p>Capstone, team lead. 12 years of CMS cost reports merged with Census, BLS and USDA data, then dashboards, models and clustering.</p>
+          <ul class="chips"><li>Python</li><li>Power BI</li><li>scikit-learn</li></ul>
+        </div>
+      </a>
+      <a class="card" href="projects/sepsis.html" data-tags="ml sql python">
+        <div class="thumb">
+          <div class="mini-bars" aria-hidden="true">
+            <div class="row"><span>CatBoost</span><b>0.53</b><span class="track"><i style="width:53%"></i></span></div>
+            <div class="row"><span>Random Forest, tuned</span><b>0.78</b><span class="track"><i style="width:78%"></i></span></div>
+            <div class="row"><span>Extra Trees, threshold 0.3</span><b>0.96</b><span class="track"><i style="width:96%"></i></span></div>
+          </div>
+        </div>
+        <div class="body">
+          <h3>SepsiSense: ICU sepsis risk</h3>
+          <p>Team of 4. A sepsis risk model on 94,444 ICU stays, tuned to catch more cases.</p>
+          <ul class="chips"><li>SQL</li><li>scikit-learn</li><li>CatBoost</li></ul>
+        </div>
+      </a>
+      <a class="card" href="projects/retail.html" data-tags="sql python">
+        <div class="thumb">
+          <div class="mini-flow" aria-hidden="true"><span>Excel</span><em>›</em><span>pandas</span><em>›</em><span>SQLite</span><em>›</em><span>Flask</span></div>
+        </div>
+        <div class="body">
+          <h3>Online retail data app</h3>
+          <p>Group project. 540,000 transactions cleaned, stored in SQLite and served in a searchable web app.</p>
+          <ul class="chips"><li>pandas</li><li>SQLite</li><li>Flask</li></ul>
+        </div>
+      </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="wrap">
+        <div class="strip">
+          <div><h3>Data</h3><ul class="chips"><li>Python</li><li>pandas</li><li>SQL</li><li>BigQuery</li><li>Public APIs</li></ul></div>
+          <div><h3>Analysis and BI</h3><ul class="chips"><li>Power BI</li><li>KPI design</li><li>Hypothesis testing</li><li>seaborn</li></ul></div>
+          <div><h3>Machine learning</h3><ul class="chips"><li>scikit-learn</li><li>XGBoost</li><li>CatBoost</li><li>K-Means</li><li>Flask</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <h2>Hiring for a junior data role?</h2>
+            <p>I'm open to entry-level Data Analyst, BI and ML roles in Canada.</p>
+          </div>
+          <div class="actions on-dark">
+            <a class="btn solid" href="mailto:muthinenimanjunath@gmail.com">Email me</a>
+            <a class="btn" href="about.html">More about me</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Manjunath Muthineni</span>
+      <nav aria-label="Footer">
+        <a href="https://www.linkedin.com/in/manjunath-muthineni/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/muthinenimanjunath" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:muthinenimanjunath@gmail.com">Email</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

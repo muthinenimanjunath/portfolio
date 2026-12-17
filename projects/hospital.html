@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>U.S. Hospital Financial Performance, 2011–2022 | Manjunath Muthineni</title>
+  <meta name="description" content="Capstone case study: predicting U.S. hospital profitability from CMS cost reports, Census, BLS and USDA data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <script defer src="../js/main.js"></script>
+</head>
+<body data-page="projects">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Manjunath Muthineni</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="../index.html" data-nav="home">Home</a>
+        <a href="../projects.html" data-nav="projects">Projects</a>
+        <a href="../about.html" data-nav="about">About</a>
+        <a class="pill" href="mailto:muthinenimanjunath@gmail.com">Email me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head on-dark">
+      <div class="wrap">
+        <a class="crumb" href="../projects.html">‹ All projects</a>
+        <h1>U.S. Hospital Financial Performance, 2011–2022</h1>
+        <p>What drives a hospital's profit margin and its charity-care burden? A two-part capstone on 12 years of CMS cost reports.</p>
+        <dl class="facts">
+          <div><dt>Type</dt><dd>Capstone, team of 5</dd></div>
+          <div><dt>My role</dt><dd>Team lead and data integration</dd></div>
+          <div><dt>Data</dt><dd>75,870 hospital-years</dd></div>
+          <div><dt>Tools</dt><dd>Python, Power BI, scikit-learn, Flask</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap case">
+        <div class="case-main">
+          <div>
+            <h2>The question</h2>
+            <p>U.S. hospitals report their finances to CMS every year. We wanted to know what separates profitable hospitals from struggling ones, and whether a hospital's profit margin and charity-care ratio can be predicted from its size, staffing, location and community.</p>
+            <p class="mine"><strong>My part:</strong> I led the team and owned the data integration, merging the CMS reports with three outside sources into the dataset everyone else built on.</p>
+          </div>
+
+          <div>
+            <h2>How we did it</h2>
+            <ol class="steps">
+              <li><div><strong>Collect and clean</strong><span>Combined 12 annual CMS cost report files, standardized columns, removed duplicates and handled outliers.</span></div></li>
+              <li><div><strong>Define KPIs and dashboards</strong><span>Profit margin, expense ratio, occupancy, staff-to-bed ratio and more, explored in Power BI.</span></div></li>
+              <li><div><strong>Merge outside data</strong><span>Joined USDA rurality codes by county, Census income and poverty by county and year, and BLS healthcare wages by state and year.</span></div></li>
+              <li><div><strong>Model and segment</strong><span>Random Forest and ExtraTrees regressors with a split grouped by hospital to avoid leakage, plus K-Means to find hospital types.</span></div></li>
+              <li><div><strong>Deploy</strong><span>A Flask app that predicts both targets and assigns a hospital to its segment.</span></div></li>
+            </ol>
+          </div>
+
+          <div data-viewer>
+            <h2>The dashboards</h2>
+            <div class="viewer-tabs" role="tablist" aria-label="Dashboard views">
+              <button type="button" role="tab" aria-selected="true" data-src="../images/hospital-dashboard.jpg" data-alt="Financial view of the Power BI dashboard." data-caption="Financial view: profit margin, expense ratio and revenue by facility type.">Financial</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-src="../images/hospital-operational.jpg" data-alt="Operational view of the Power BI dashboard." data-caption="Operational view: occupancy, staffing and revenue per bed over time.">Operational</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-src="../images/hospital-geographic.jpg" data-alt="Geographic view of the Power BI dashboard." data-caption="Geographic view: profit margin, occupancy and revenue by state.">Geographic</button>
+            </div>
+            <figure class="shot">
+              <img src="../images/hospital-dashboard.jpg" width="1600" height="925" alt="Financial view of the Power BI dashboard." />
+              <figcaption>Financial view: profit margin, expense ratio and revenue by facility type.</figcaption>
+            </figure>
+          </div>
+
+          <div>
+            <h2>Results</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Target</th><th scope="col">Best model</th><th scope="col">Test R²</th><th scope="col">5-fold CV R²</th></tr></thead>
+                <tbody>
+                  <tr><td>Profit margin</td><td>Random Forest</td><td>0.406</td><td>0.389 ± 0.012</td></tr>
+                  <tr><td>Charity care ratio</td><td>ExtraTrees</td><td>0.595</td><td>0.557 ± 0.007</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:1rem">Profit margin was driven mostly by internal efficiency, such as revenue per bed and debt-to-asset ratio. Charity care depended more on the community around the hospital. Specialty hospitals consistently outperformed general hospitals, and occupancy stayed around 50–52% across the period.</p>
+          </div>
+
+          <div>
+            <h2>Hospital segments</h2>
+            <figure class="shot">
+              <img src="../images/hospital-clusters.jpg" width="1200" height="730" loading="lazy" alt="Heatmap comparing six hospital clusters across beds, occupancy, revenue per bed, staffing, margins and community income." />
+              <figcaption>K-Means with six clusters, from small community hospitals to large high-volume centers.</figcaption>
+            </figure>
+          </div>
+          <a class="next" href="sepsis.html"><div><span>Next project</span><strong>SepsiSense: ICU sepsis risk</strong></div><span aria-hidden="true">›</span></a>
+        </div>
+        <aside class="aside">
+          <h3>Team</h3>
+          <p>5 people. I was team lead and owned data integration.</p>
+          <h3>Data sources</h3>
+          <p>CMS HCRIS cost reports, USDA rural-urban codes, BLS wage statistics, Census ACS.</p>
+          <h3>Tools</h3>
+          <ul class="chips"><li>Python</li><li>pandas</li><li>Power BI</li><li>scikit-learn</li><li>XGBoost</li><li>Flask</li></ul>
+          <a class="btn primary" href="https://github.com/muthinenimanjunath/hospital-provider-cost-analysis" target="_blank" rel="noopener">View code on GitHub</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Manjunath Muthineni</span>
+      <nav aria-label="Footer">
+        <a href="https://www.linkedin.com/in/manjunath-muthineni/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/muthinenimanjunath" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:muthinenimanjunath@gmail.com">Email</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

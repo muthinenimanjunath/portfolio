@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online retail data pipeline and web app | Manjunath Muthineni</title>
+  <meta name="description" content="Case study: cleaning 540,000 e-commerce transactions with pandas, storing them in SQLite and serving them with Flask." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <script defer src="../js/main.js"></script>
+</head>
+<body data-page="projects">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Manjunath Muthineni</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="../index.html" data-nav="home">Home</a>
+        <a href="../projects.html" data-nav="projects">Projects</a>
+        <a href="../about.html" data-nav="about">About</a>
+        <a class="pill" href="mailto:muthinenimanjunath@gmail.com">Email me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head on-dark">
+      <div class="wrap">
+        <a class="crumb" href="../projects.html">‹ All projects</a>
+        <h1>Online retail data pipeline and web app</h1>
+        <p>A year of transactions from a UK online retailer, taken from a raw spreadsheet to a searchable web app.</p>
+        <dl class="facts">
+          <div><dt>Type</dt><dd>Group project</dd></div>
+          <div><dt>Course</dt><dd>DAB 111, St. Clair College</dd></div>
+          <div><dt>Data</dt><dd>About 540,000 transactions</dd></div>
+          <div><dt>Tools</dt><dd>pandas, SQLite, Flask</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap case">
+        <div class="case-main">
+          <div>
+            <h2>The goal</h2>
+            <p>The raw data was one large spreadsheet of invoices from December 2010 to December 2011. We wanted a clean, queryable version that a non-technical person could browse and update through a web page.</p>
+          </div>
+
+          <div>
+            <h2>The pipeline</h2>
+            <ol class="steps">
+              <li><div><strong>Load</strong><span>Read the raw Excel file with pandas.</span></div></li>
+              <li><div><strong>Clean</strong><span>Removed rows with zero or negative quantity or price, dropped rows missing a customer or description, and converted dates.</span></div></li>
+              <li><div><strong>Add features</strong><span>Invoice month, day of week and hour, for time-based analysis.</span></div></li>
+              <li><div><strong>Store</strong><span>Loaded the cleaned data into a SQLite database.</span></div></li>
+              <li><div><strong>Serve</strong><span>A Flask app with pages to browse, search and add records.</span></div></li>
+            </ol>
+          </div>
+
+          <div>
+            <h2>The data</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Field</th><th scope="col" style="text-align:left">Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td>InvoiceNo</td><td style="text-align:left">Unique invoice number</td></tr>
+                  <tr><td>StockCode, Description</td><td style="text-align:left">Product code and name</td></tr>
+                  <tr><td>Quantity, UnitPrice</td><td style="text-align:left">Units per line and price in GBP</td></tr>
+                  <tr><td>InvoiceDate</td><td style="text-align:left">Date and time of the sale</td></tr>
+                  <tr><td>CustomerID, Country</td><td style="text-align:left">Who bought it and where they live</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:1rem">Source: <a href="https://archive.ics.uci.edu/dataset/352/online+retail" target="_blank" rel="noopener">UCI Machine Learning Repository, Online Retail</a>.</p>
+          </div>
+          <a class="next" href="hospital.html"><div><span>Next project</span><strong>U.S. Hospital Financial Performance</strong></div><span aria-hidden="true">›</span></a>
+        </div>
+        <aside class="aside">
+          <h3>Team</h3>
+          <p>Group 2, DAB 111 at St. Clair College.</p>
+          <h3>Tools</h3>
+          <ul class="chips"><li>Python</li><li>pandas</li><li>SQLite</li><li>Flask</li><li>HTML and CSS</li></ul>
+          <a class="btn primary" href="https://github.com/muthinenimanjunath/python-group-2-project" target="_blank" rel="noopener">View code on GitHub</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Manjunath Muthineni</span>
+      <nav aria-label="Footer">
+        <a href="https://www.linkedin.com/in/manjunath-muthineni/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/muthinenimanjunath" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:muthinenimanjunath@gmail.com">Email</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

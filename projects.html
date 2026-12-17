@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects | Manjunath Muthineni</title>
+  <meta name="description" content="Data analysis, BI and machine learning projects by Manjunath Muthineni." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/main.js"></script>
+</head>
+<body data-page="projects">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Manjunath Muthineni</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="projects.html" data-nav="projects">Projects</a>
+        <a href="about.html" data-nav="about">About</a>
+        <a class="pill" href="mailto:muthinenimanjunath@gmail.com">Email me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Projects</h1>
+        <p>Three team projects from college, from data cleaning and SQL to dashboards and machine learning. Filter by the kind of work you're hiring for.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="bi" aria-pressed="false">Dashboards and BI</button>
+          <button class="filter" type="button" data-filter="ml" aria-pressed="false">Machine learning</button>
+          <button class="filter" type="button" data-filter="sql" aria-pressed="false">SQL</button>
+          <button class="filter" type="button" data-filter="python" aria-pressed="false">Python</button>
+        </div>
+        <p class="filter-count" aria-live="polite">Showing 3 projects</p>
+        <div class="cards">
+      <a class="card" href="projects/hospital.html" data-tags="bi ml python">
+        <div class="thumb"><img src="images/hospital-dashboard.jpg" width="1600" height="925" loading="lazy" alt="" /></div>
+        <div class="body">
+          <h3>U.S. Hospital Financial Performance</h3>
+          <p>Capstone, team lead. 12 years of CMS cost reports merged with Census, BLS and USDA data, then dashboards, models and clustering.</p>
+          <ul class="chips"><li>Python</li><li>Power BI</li><li>scikit-learn</li></ul>
+        </div>
+      </a>
+      <a class="card" href="projects/sepsis.html" data-tags="ml sql python">
+        <div class="thumb">
+          <div class="mini-bars" aria-hidden="true">
+            <div class="row"><span>CatBoost</span><b>0.53</b><span class="track"><i style="width:53%"></i></span></div>
+            <div class="row"><span>Random Forest, tuned</span><b>0.78</b><span class="track"><i style="width:78%"></i></span></div>
+            <div class="row"><span>Extra Trees, threshold 0.3</span><b>0.96</b><span class="track"><i style="width:96%"></i></span></div>
+          </div>
+        </div>
+        <div class="body">
+          <h3>SepsiSense: ICU sepsis risk</h3>
+          <p>Team of 4. A sepsis risk model on 94,444 ICU stays, tuned to catch more cases.</p>
+          <ul class="chips"><li>SQL</li><li>scikit-learn</li><li>CatBoost</li></ul>
+        </div>
+      </a>
+      <a class="card" href="projects/retail.html" data-tags="sql python">
+        <div class="thumb">
+          <div class="mini-flow" aria-hidden="true"><span>Excel</span><em>›</em><span>pandas</span><em>›</em><span>SQLite</span><em>›</em><span>Flask</span></div>
+        </div>
+        <div class="body">
+          <h3>Online retail data app</h3>
+          <p>Group project. 540,000 transactions cleaned, stored in SQLite and served in a searchable web app.</p>
+          <ul class="chips"><li>pandas</li><li>SQLite</li><li>Flask</li></ul>
+        </div>
+      </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Manjunath Muthineni</span>
+      <nav aria-label="Footer">
+        <a href="https://www.linkedin.com/in/manjunath-muthineni/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/muthinenimanjunath" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:muthinenimanjunath@gmail.com">Email</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

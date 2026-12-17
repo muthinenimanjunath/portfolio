@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SepsiSense: ICU sepsis risk prediction | Manjunath Muthineni</title>
+  <meta name="description" content="Case study: predicting sepsis risk on 94,444 ICU stays from MIMIC-IV, with recall-focused model tuning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <script defer src="../js/main.js"></script>
+</head>
+<body data-page="projects">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Manjunath Muthineni</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="../index.html" data-nav="home">Home</a>
+        <a href="../projects.html" data-nav="projects">Projects</a>
+        <a href="../about.html" data-nav="about">About</a>
+        <a class="pill" href="mailto:muthinenimanjunath@gmail.com">Email me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head on-dark">
+      <div class="wrap">
+        <a class="crumb" href="../projects.html">‹ All projects</a>
+        <h1>SepsiSense: ICU sepsis risk prediction</h1>
+        <p>Can vital signs and lab values flag which ICU patients are likely to develop sepsis? A machine learning project on 94,444 ICU stays.</p>
+        <dl class="facts">
+          <div><dt>Type</dt><dd>Team project, 4 people</dd></div>
+          <div><dt>My part</dt><dd>Correlation analysis, two models, three hypothesis tests</dd></div>
+          <div><dt>Data</dt><dd>94,444 ICU stays (MIMIC-IV)</dd></div>
+          <div><dt>Tools</dt><dd>SQL, scikit-learn, CatBoost, Flask</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap case">
+        <div class="case-main">
+          <div>
+            <h2>The question</h2>
+            <p>Sepsis is one of the leading causes of death in intensive care, and every hour of delayed treatment matters. A screening model is only useful if it catches most real cases, so a missed case counts for far more than a false alarm.</p>
+            <p class="mine"><strong>My part:</strong> the correlation analysis, the Random Forest and Gradient Boosting models, and hypothesis tests 4–6 (blood pressure, lactate and respiratory rate).</p>
+          </div>
+
+          <div>
+            <h2>How we did it</h2>
+            <ol class="steps">
+              <li><div><strong>Build the dataset with SQL</strong><span>On BigQuery: an adult ICU cohort, vital signs and labs aggregated per stay, and a Sepsis-3 label.</span></div></li>
+              <li><div><strong>Clean and explore</strong><span>Integrity checks, missing-value analysis, imputation and exploratory charts.</span></div></li>
+              <li><div><strong>Test hypotheses</strong><span>10 tests at α = 0.05. All 10 null hypotheses were rejected.</span></div></li>
+              <li><div><strong>Compare models</strong><span>7 classifiers on an 80/20 stratified split, then tuning for recall and testing lower thresholds.</span></div></li>
+              <li><div><strong>Deploy</strong><span>A Flask app where the user enters patient values and chooses the decision threshold.</span></div></li>
+            </ol>
+          </div>
+
+          <div class="bars">
+            <h3>Share of sepsis cases caught (recall)</h3>
+            <p>Test set. Catching more cases means more false alarms, which is why the app lets the user pick the threshold.</p>
+            <div class="bar-row"><span>CatBoost, default threshold</span><span class="val">0.53</span><span class="track"><i style="--w:53%"></i></span><span class="note">Best ROC-AUC (0.79), precision 0.66</span></div>
+            <div class="bar-row"><span>Random Forest, tuned for recall</span><span class="val">0.78</span><span class="track"><i style="--w:78%"></i></span><span class="note">Precision 0.51</span></div>
+            <div class="bar-row"><span>Extra Trees, threshold 0.3</span><span class="val">0.96</span><span class="track"><i style="--w:96%"></i></span><span class="note">Precision 0.41</span></div>
+          </div>
+
+          <div>
+            <h2>All seven models</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">ROC-AUC</th></tr></thead>
+                <tbody>
+                  <tr><td>Logistic Regression</td><td>0.691</td><td>0.542</td><td>0.728</td><td>0.771</td></tr>
+                  <tr><td>Random Forest</td><td>0.708</td><td>0.563</td><td>0.723</td><td>0.786</td></tr>
+                  <tr><td>Decision Tree</td><td>0.699</td><td>0.558</td><td>0.660</td><td>0.760</td></tr>
+                  <tr><td>KNN</td><td>0.697</td><td>0.571</td><td>0.517</td><td>0.718</td></tr>
+                  <tr><td>Naive Bayes</td><td>0.404</td><td>0.367</td><td>0.985</td><td>0.711</td></tr>
+                  <tr><td>Gradient Boosting</td><td>0.737</td><td>0.659</td><td>0.511</td><td>0.788</td></tr>
+                  <tr class="pick"><td>CatBoost</td><td>0.740</td><td>0.659</td><td>0.525</td><td>0.792</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h2>What I'd improve</h2>
+            <p>Features are averaged over the whole ICU stay, so some readings may come from after sepsis began. A real early-warning model should only use data from the first hours of a stay. The data also comes from a single hospital system, so the results may not carry over to other hospitals.</p>
+          </div>
+          <a class="next" href="retail.html"><div><span>Next project</span><strong>Online retail data app</strong></div><span aria-hidden="true">›</span></a>
+        </div>
+        <aside class="aside">
+          <h3>Team</h3>
+          <p>4 people, DAB 304 at St. Clair College.</p>
+          <h3>Data</h3>
+          <p>MIMIC-IV v3.1 on PhysioNet (credentialed access). The data can't be shared, so the repo includes the SQL to rebuild it.</p>
+          <h3>Tools</h3>
+          <ul class="chips"><li>SQL</li><li>BigQuery</li><li>SciPy</li><li>scikit-learn</li><li>CatBoost</li><li>Flask</li></ul>
+          <a class="btn primary" href="https://github.com/muthinenimanjunath/sepsis_prediction" target="_blank" rel="noopener">View code on GitHub</a>
+          <p style="margin:1rem 0 0;font-size:.85rem;color:var(--muted)">Educational project, not for clinical use.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Manjunath Muthineni</span>
+      <nav aria-label="Footer">
+        <a href="https://www.linkedin.com/in/manjunath-muthineni/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/muthinenimanjunath" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:muthinenimanjunath@gmail.com">Email</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

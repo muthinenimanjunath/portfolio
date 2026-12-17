@@ -1,13 +1,20 @@
-# Manjunath Muthineni | Data & Analytics Portfolio
+# Manjunath Muthineni | Data Analyst Portfolio
 
-A single-page personal portfolio (plain HTML and CSS, no build step) for entry-level Data Analyst, BI
-and Machine Learning roles.
+My portfolio site, live at **https://muthinenimanjunath.github.io/portfolio/**.
 
-**Featured projects**
+A static multi-page site in plain HTML, CSS and JavaScript (no build step), hosted on GitHub Pages.
 
-- [U.S. Hospital Financial Performance (2011–2022)](https://github.com/muthinenimanjunath/hospital-provider-cost-analysis): CMS + Census + BLS data, Power BI, ML, Flask
-- [SepsiSense: ICU Sepsis Risk Prediction](https://github.com/muthinenimanjunath/sepsis_prediction): SQL on BigQuery, hypothesis testing, classification, Flask
-- [Online Retail Data Pipeline & Web App](https://github.com/muthinenimanjunath/python-group-2-project): pandas, SQLite, Flask
+```
+index.html            Home: intro, featured projects, skills
+projects.html         All projects, filterable by type of work
+projects/
+  hospital.html       Case study: U.S. hospital financial performance (capstone)
+  sepsis.html         Case study: SepsiSense ICU sepsis risk prediction
+  retail.html         Case study: online retail data pipeline and web app
+about.html            About, education, skills and contact
+css/style.css         Shared styles
+js/main.js            Mobile menu, project filter, dashboard viewer, copy email, animations
+images/               Project screenshots
+```
 
-To view it locally, open `index.html` in a browser. To publish it, enable GitHub Pages
-(Settings → Pages → deploy from `main`, root).
+To view it locally, open `index.html` in a browser.
