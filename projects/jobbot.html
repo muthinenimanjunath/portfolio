@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Job application pipeline | Manjunath Muthineni</title>
+  <meta name="description" content="Case study: a Python pipeline that pulls job postings from public job-board APIs, scores them against my CV with an explainable 0-100 score, and tracks every application in SQLite." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <script defer src="../js/main.js"></script>
+</head>
+<body data-page="projects">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Manjunath Muthineni</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="../index.html" data-nav="home">Home</a>
+        <a href="../projects.html" data-nav="projects">Projects</a>
+        <a href="../about.html" data-nav="about">About</a>
+        <a class="pill" href="mailto:muthinenimanjunath@gmail.com">Email me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head on-dark">
+      <div class="wrap">
+        <a class="crumb" href="../projects.html">‹ All projects</a>
+        <h1>Job application pipeline</h1>
+        <p>A Python tool I built for my own job search. It collects new postings from company job boards, scores each one against my CV, and tracks every application so the search itself becomes data I can analyze.</p>
+        <dl class="facts">
+          <div><dt>Type</dt><dd>Personal project, solo</dd></div>
+          <div><dt>Status</dt><dd>Released, in daily use</dd></div>
+          <div><dt>Sources</dt><dd>6 job-board platforms</dd></div>
+          <div><dt>Tools</dt><dd>Python, SQLite, Playwright</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap case">
+        <div class="case-main">
+          <div>
+            <h2>The goal</h2>
+            <p>Checking dozens of careers pages by hand every day was slow, and it was hard to tell which postings were really a fit. I wanted one place that collects new postings, ranks them in a way I can explain, and keeps a record of where I applied and what happened next.</p>
+          </div>
+
+          <div>
+            <h2>The pipeline</h2>
+            <ol class="steps">
+              <li><div><strong>Collect</strong><span>Pull new postings from the public job-board APIs of Greenhouse, Lever, Ashby, Workable and SmartRecruiters, and from the JSON feed behind Workday career sites. No scraping of HTML pages.</span></div></li>
+              <li><div><strong>Filter and score</strong><span>Drop postings with the wrong title or location, then give each one a 0 to 100 score from title, skills, location and seniority.</span></div></li>
+              <li><div><strong>Store</strong><span>Save every posting, its score breakdown and its status in a SQLite database.</span></div></li>
+              <li><div><strong>Fill the form</strong><span>Open the application form with Playwright and fill in the standard fields. By default I review it and click Submit myself.</span></div></li>
+              <li><div><strong>Analyze</strong><span>Report the application funnel and the skills employers ask for most, and export everything to CSV for Power BI or Excel.</span></div></li>
+            </ol>
+          </div>
+
+          <div>
+            <h2>How the score works</h2>
+            <p>Every score breaks down into four parts, and the tool can show exactly why a job ranked where it did.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col" style="text-align:left">Part</th><th scope="col">Points</th><th scope="col" style="text-align:left">What it measures</th></tr></thead>
+                <tbody>
+                  <tr><td style="text-align:left">Title</td><td>up to 35</td><td style="text-align:left">How closely the job title matches the roles I'm targeting</td></tr>
+                  <tr><td style="text-align:left">Skills</td><td>up to 45</td><td style="text-align:left">Share of the skills named in the posting that are on my CV</td></tr>
+                  <tr><td style="text-align:left">Location</td><td>up to 10</td><td style="text-align:left">Whether the job is in a city I want, or remote in Canada</td></tr>
+                  <tr><td style="text-align:left">Seniority</td><td>up to 10</td><td style="text-align:left">Lower for senior titles and high years-of-experience asks</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h2>Design choices</h2>
+            <ul>
+              <li><strong>Explainable, not a black box.</strong> The score is a simple set of rules, so every ranking can be checked.</li>
+              <li><strong>Never guesses.</strong> A screening question is answered only when a rule I wrote covers it. Anything else is handed back to me.</li>
+              <li><strong>Respects the sites.</strong> It stops at any CAPTCHA and never touches LinkedIn or Indeed, whose terms ban automated applications.</li>
+              <li><strong>Quality over volume.</strong> A daily cap and a minimum score keep it to a few well-matched applications.</li>
+              <li><strong>Tested.</strong> 33 automated tests, including form tests against local copies of each form type, run on every push with GitHub Actions.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>What I learned from the data</h2>
+            <p>The skills report counts which skills appear in the postings that match my search but are missing from my CV. It turned the job search into a to-do list of what to learn next, based on real postings instead of guesses.</p>
+          </div>
+          <a class="next" href="hospital.html"><div><span>Next project</span><strong>U.S. Hospital Financial Performance</strong></div><span aria-hidden="true">›</span></a>
+        </div>
+        <aside class="aside">
+          <h3>Team</h3>
+          <p>Solo project. I designed, built and tested it.</p>
+          <h3>Tools</h3>
+          <ul class="chips"><li>Python</li><li>SQLite</li><li>REST APIs</li><li>Playwright</li><li>pytest</li><li>GitHub Actions</li></ul>
+          <a class="btn primary" href="https://github.com/muthinenimanjunath/job-apply-bot" target="_blank" rel="noopener">View code on GitHub</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Manjunath Muthineni</span>
+      <nav aria-label="Footer">
+        <a href="https://www.linkedin.com/in/manjunath-muthineni/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/muthinenimanjunath" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:muthinenimanjunath@gmail.com">Email</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

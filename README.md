@@ -11,6 +11,7 @@ projects/
   hospital.html       Case study: U.S. hospital financial performance (capstone)
   sepsis.html         Case study: SepsiSense ICU sepsis risk prediction
   retail.html         Case study: online retail data pipeline and web app
+  jobbot.html         Case study: job application pipeline (personal project)
 about.html            About, education, skills and contact
 css/style.css         Shared styles
 js/main.js            Mobile menu, project filter, dashboard viewer, copy email, animations
